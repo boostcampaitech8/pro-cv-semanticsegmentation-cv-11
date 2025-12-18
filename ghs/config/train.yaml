@@ -65,7 +65,7 @@ checkpoint:
 # =========================
 wandb:
   use: true
-  api_key: "REMOVED_EXPOSED_WANDB_API_KEY"
+  api_key: "내 api"
   entity: cv_11
   project: cv-11-SEG
   name: khs_fcn_adamw_epoch30

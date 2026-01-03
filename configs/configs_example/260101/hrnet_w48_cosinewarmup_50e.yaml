@@ -13,7 +13,7 @@ model_parameter:
 
 # batch_size
 train_batch_size: 2
-val_batch_size: 1
+val_batch_size: 4
 
 # val_num_worker 지정
 num_workers: 4

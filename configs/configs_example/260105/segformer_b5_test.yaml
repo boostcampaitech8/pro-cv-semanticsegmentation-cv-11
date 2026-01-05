@@ -65,19 +65,27 @@ weight_decay: 1e-6
 max_epoch: &max_epoch 50
 
 # loss 관련 설정
-loss_name: Mixed
+loss_name: Mixed 
 
 # combo loss 사용시
 # BCE:Dice = 0.3:0.7
-loss_parameter:
+loss_parameter: 
   losses:
-    - name: BCEWithLogitsLoss
-      weight: 0.3
-      params: {}
-    - name: DiceLoss
-      weight: 0.7
-      params:
-        smooth: 1e-5
+   - name: DiceLoss
+     weight: 0.4
+     params: 
+      smooth: 1e-5 
+   - name: FocalLoss
+     weight: 0.3
+     params: 
+       alpha: 0.25 
+       gamma: 2.0 
+   - name: TverskyLoss 
+     weight: 0.3 
+     params: 
+       alpha: 0.3 # FP penalty 낮춤 
+       beta: 0.7 # FN penalty 높임 
+       smooth: 1e-5
 
 # class weights 설정 (전략 2: tier_based)
 # 구간별 가중치: 0.90-0.93(3.0x), 0.93-0.96(2.5x), 0.96-0.97(2.0x), 0.97-0.98(1.5x), 0.98+(1.0x)
@@ -99,8 +107,8 @@ scheduler_name: CosineAnnealingWarmupRestarts
 #       warmup 320 스텝(1 에폭) 후 5 에폭 주기로 70% 감소
 #       first_cycle_steps = warmup(320) + 5 에폭(1600) = 1920 steps
 scheduler_parameter:
-  first_cycle_steps: 1920  # 320 * (1 + 5) = 1 에폭 warmup + 5 에폭 주기
-  warmup_steps: 320  # 1 에폭 (640 / 2 = 320 steps)
+  first_cycle_steps: 960  # 320 * (1 + 5) = 1 에폭 warmup + 5 에폭 주기
+  warmup_steps: 160  # 1 에폭 (640 / 2 = 320 steps)
   max_lr: 1e-3  # 초기 learning rate
   min_lr: 1e-6  # 최소 learning rate
   cycle_mult: 1.0  # 사이클 배수 (1.0이면 동일한 사이클 반복)
@@ -128,6 +136,6 @@ project_name: cv-11-SEG
 auto_run_name: true  # 자동으로 run name 생성
 run_name_decoder: segformer
 run_name_backbone: mit_b5
-run_name_exp_id: test-v1
+run_name_exp_id: v2
 # experiment_detail: segformer_b5_cosinewarmup_tier_weights_simple  # auto_run_name이 false일 때만 사용
 

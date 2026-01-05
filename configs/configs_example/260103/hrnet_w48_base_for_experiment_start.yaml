@@ -116,10 +116,10 @@ threshold: 0.5
 
 # checkpoint 저장 경로
 save_dir: /data/ephemeral/home/pro-cv-semanticsegmentation-cv-11/checkpoints/HRNet_W48
-checkpoint_name_format: "hrnet_w48_v1-best_{epoch}epoch_{dice_score:.4f}.pt"
+checkpoint_name_format: "hrnet_w48_post_training_test_best_{epoch}epoch_{dice_score:.4f}.pt"
 
 # 기존 모델 가중치 로드
-resume_from: /data/ephemeral/home/pro-cv-semanticsegmentation-cv-11/checkpoints/HRNet_W48/hrnet_w48_v1-best_42epoch_0.9723.pt
+resume_from: /data/ephemeral/home/pro-cv-semanticsegmentation-cv-11/checkpoints/HRNet_W48/hrnet_w48_cosinewarmup-best_29epoch_0.9731.pt
 
 # wandb
 team_name: cv_11
@@ -127,6 +127,6 @@ project_name: cv-11-SEG
 auto_run_name: true  # 자동으로 run name 생성
 run_name_decoder: fcnhead  # decoder 이름 (run name에 사용)
 run_name_backbone: hrnet_w48  # backbone 이름 (run name에 사용)
-run_name_exp_id: resume_test  # 실험 ID (run name에 사용)
+run_name_exp_id: post_training_test  # 실험 ID (run name에 사용)
 # experiment_detail: hrnet_w48_cosinewarmup_batch_8_8  # auto_run_name이 false일 때만 사용
 

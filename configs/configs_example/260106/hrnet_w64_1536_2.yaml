@@ -24,13 +24,14 @@ accum_steps: 2
 num_workers: 4
 
 # image resize
-image_size: &image_size 1024
+image_size: &image_size 1536
 
 # transform 관련
 train_transform:
   Resize:
     width: *image_size
     height: *image_size
+    # interpolation: 1  # cv2.INTER_AREA (축소 시 최적, 비정수 배수에 적합)
   ShiftScaleRotate:
     shift_limit: 0.05
     scale_limit: 0.05
@@ -56,6 +57,7 @@ val_transform:
   Resize:
     width: *image_size
     height: *image_size
+    # interpolation: 1  # cv2.INTER_AREA (일관성 유지)
 
 # 학습 관련 하이퍼파라미터
 lr: 1e-3
